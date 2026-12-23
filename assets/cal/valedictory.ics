@@ -1,0 +1,31 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+PRODID:-//SVMF//Peace and Reconciliation 2026//EN
+BEGIN:VEVENT
+UID:valedictory-2026@peace-conference-2026.svmf.in
+DTSTAMP:20261223T150124Z
+DTSTART:20261226T101500Z
+DTEND:20261226T104500Z
+SUMMARY:Peace conference: Dr. Sambath Kumar and Prof. C T Indra\, Valedicto
+ ry Address
+DESCRIPTION:Valedictory Address\n\nWatch live on YouTube: https://live.svmf
+ .in/peace-conference?go=calendar.valedictory.yt-2026-12-26\nOr join on Zoo
+ m: https://us02web.zoom.us/j/87692135267?pwd=UmNlTGhVVkhBdHpMM05aWkNSUXRwZ
+ z09 (Meeting ID 876 9213 5267\, password Krishna)\n\n11th Annual Conferenc
+ e on Peace and Reconciliation: Peace is Born of Justice. Sri Vishnu Mohan 
+ Foundation\, 7/15\, New Giri Road\, T. Nagar\, Chennai 600017. All are wel
+ come.
+LOCATION:Sri Vishnu Mohan Foundation\, 7/15\, New Giri Road\, T. Nagar\, Ch
+ ennai 600017
+URL:https://live.svmf.in/peace-conference?go=calendar.valedictory.yt-2026-1
+ 2-26
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Peace conference: Dr. Sambath Kumar and Prof. C T Indra\, Valed
+ ictory Address
+END:VALARM
+END:VEVENT
+END:VCALENDAR

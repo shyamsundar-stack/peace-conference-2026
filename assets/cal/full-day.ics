@@ -1,0 +1,31 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+PRODID:-//SVMF//Peace and Reconciliation 2026//EN
+BEGIN:VEVENT
+UID:full-day-2026@peace-conference-2026.svmf.in
+DTSTAMP:20261223T150124Z
+DTSTART:20261226T040000Z
+DTEND:20261226T110000Z
+SUMMARY:11th Annual Conference on Peace and Reconciliation: Peace is Born o
+ f Justice
+DESCRIPTION:The full day\, from the inauguration to the valedictory.\n\nWat
+ ch live on YouTube: https://live.svmf.in/peace-conference?go=calendar.full
+ -day.yt-2026-12-26\nOr join on Zoom: https://us02web.zoom.us/j/87692135267
+ ?pwd=UmNlTGhVVkhBdHpMM05aWkNSUXRwZz09 (Meeting ID 876 9213 5267\, password
+  Krishna)\n\n11th Annual Conference on Peace and Reconciliation: Peace is 
+ Born of Justice. Sri Vishnu Mohan Foundation\, 7/15\, New Giri Road\, T. N
+ agar\, Chennai 600017. All are welcome.
+LOCATION:Sri Vishnu Mohan Foundation\, 7/15\, New Giri Road\, T. Nagar\, Ch
+ ennai 600017
+URL:https://live.svmf.in/peace-conference?go=calendar.full-day.yt-2026-12-2
+ 6
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:11th Annual Conference on Peace and Reconciliation: Peace is Bo
+ rn of Justice
+END:VALARM
+END:VEVENT
+END:VCALENDAR
