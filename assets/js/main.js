@@ -20,7 +20,7 @@
      YouTube buttons in the player instead of an empty frame.
   ------------------------------------------------------------ */
   var STREAMS = {
-    '2026-12-26': ''      // paste the YouTube link between the quotes
+    '2026-12-26': 'https://www.youtube.com/watch?v=HTQuinDsWjs'
   };
 
   /* Accept whatever YouTube gives you: a bare id, a watch?v= link, a

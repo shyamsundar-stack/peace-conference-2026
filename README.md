@@ -9,10 +9,11 @@ Same layout, components and tracking as the Chidagni 2026 page. Plain HTML, CSS 
 
 ## Before sharing
 
-1. Create the Switchy link above. Every share note, calendar entry and card uses it.
-   Set its UTM tags to source `invitation`, medium `link`, campaign `peaceconference2026`.
-2. Paste the day's YouTube link into `STREAMS` in `assets/js/main.js` (key `2026-12-26`).
-   Until then the live player shows Zoom and YouTube buttons.
+1. Done: the Switchy link is live.
+2. Done: the YouTube stream is scheduled on SVMF for 9:15 am and set in `STREAMS` (https://www.youtube.com/watch?v=HTQuinDsWjs).
+   Auto-start and auto-stop are off. The technician must attach a stream key (or Restream) to this stream and press Go live;
+   a new broadcast would have a different link. After a schedule change run `python _source/make_youtube.py`
+   and paste the new text into YouTube.
 3. Points to confirm with the organisers:
    - The speaker sheet (used here) has the valedictory at 3:45 pm; print says 4:15 pm.
      The printed schedule page is not on the site.
