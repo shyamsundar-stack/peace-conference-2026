@@ -39,7 +39,7 @@ Join on Zoom: https://us02web.zoom.us/j/87692135267?pwd=UmNlTGhVVkhBdHpMM05aWkNS
 Meeting ID 876 9213 5267, password Krishna
 
 Venue: Sri Vishnu Mohan Foundation, 7/15 New Giri Road, T. Nagar, Chennai. All are welcome.
-Queries: Smt. Saraswati Janakiraman, +91 98415 98263
+Queries: Smt. Saraswathy Janakiraman, +91 98415 98263
 www.srisathguru.com · www.svmf.in
 
 {HASH}"""

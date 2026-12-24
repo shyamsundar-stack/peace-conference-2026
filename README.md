@@ -14,12 +14,10 @@ Same layout, components and tracking as the Chidagni 2026 page. Plain HTML, CSS 
    Auto-start and auto-stop are off. The technician must attach a stream key (or Restream) to this stream and press Go live;
    a new broadcast would have a different link. After a schedule change run `python _source/make_youtube.py`
    and paste the new text into YouTube.
-3. Points to confirm with the organisers:
-   - The speaker sheet (used here) has the valedictory at 3:45 pm; print says 4:15 pm.
-     The printed schedule page is not on the site.
-   - Print calls this both the 11th annual conference and "the 10th in the series". That sentence is trimmed here.
-   - Dr. Ramkumar Sivaraman is State Secretary in print and the participant list; the sheet's schedule says Chairman.
-   - "Samapurnananda Sanskrit University" is as printed; the usual spelling is Sampurnanand.
+3. Names, designations, times and the About note match the final brochure (24 December 2026): valedictory 4:15 pm, vote of
+   thanks 4:45 pm. The 4:55 pm anthem and 5:00 pm close are estimates; the brochure gives no time for them.
+   The page keeps the talk topics and the master of ceremonies from the speaker sheet.
+   - To confirm: "Samapurnananda Sanskrit University" is as printed; the speaker's own bio says Sampurnanand.
 
 ## Changing the schedule
 
