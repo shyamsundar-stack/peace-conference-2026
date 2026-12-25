@@ -387,11 +387,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <a href="https://us02web.zoom.us/j/87692135267?pwd=UmNlTGhVVkhBdHpMM05aWkNSUXRwZz09" target="_blank" rel="noopener">Join the Zoom room</a></dd>
           </div>
           <div>
-            <dt>YouTube</dt>
-            <dd>Channel <b>SVMF</b>.
-              <!-- href is rewritten to the day's broadcast once STREAMS in main.js has ids;
-                   the channel /live URL is the fallback until then -->
-              <a id="ytLink" href="https://www.youtube.com/@svmf5987/live" target="_blank" rel="noopener">Open the stream on YouTube</a></dd>
+            <dt>Facebook</dt>
+            <dd>Page <b>Sripeetam Chennai</b>.
+              <!-- href is rewritten to the day's broadcast once FACEBOOK (or STREAMS) in main.js
+                   has its id; the Facebook page is the fallback until then -->
+              <a id="ytLink" href="https://www.facebook.com/sripeetam.chennai/" target="_blank" rel="noopener">Open the stream on Facebook</a></dd>
           </div>
           <div>
             <dt>Any questions</dt>
@@ -400,9 +400,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </dl>
       </div>
 
-      <!-- The player mounts the day's YouTube embed on its own once STREAMS in
+      <!-- The player mounts the day's embed on its own once FACEBOOK or STREAMS in
            assets/js/main.js carries that day's video id. Until then a live session
-           shows the Zoom and YouTube buttons instead of an empty frame. -->
+           shows the Zoom and Facebook buttons instead of an empty frame. -->
       <div class="player" id="player" data-state="soon" data-track-section="player">
         <div class="player__frame">
           <div class="player__soon">
@@ -411,7 +411,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <p class="player__sub" id="playerSub">Saturday 26 December 2026, 9:30 am IST</p>
           </div>
         </div>
-        <p class="player__cap">Streamed on Zoom and YouTube at the same time.</p>
+        <p class="player__cap">Streamed on Zoom and Facebook at the same time.</p>
       </div>
     </div>
   </section>
@@ -542,7 +542,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </p>
 </footer>
 
-<script src="assets/js/main.js" defer></script>
+<script src="assets/js/main.js?v=fb1" defer></script>
 
 <script type="application/ld+json">
 {

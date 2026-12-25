@@ -20,8 +20,24 @@
      YouTube buttons in the player instead of an empty frame.
   ------------------------------------------------------------ */
   var STREAMS = {
-    '2026-12-26': 'https://www.youtube.com/watch?v=HTQuinDsWjs'
+    '2026-12-26': ''
   };
+
+  /* Facebook live video for a day with no YouTube broadcast: the full video
+     link or the numeric id at its end. SVMF cannot go live on YouTube, so the
+     conference (scheduled there as HTQuinDsWjs) plays from Facebook. Facebook
+     gives the id only once the stream starts; until it is filled in, the
+     player shows the Zoom and Facebook buttons. If the stream restarts, the
+     id changes. */
+  var FB_HOME = 'https://www.facebook.com/sripeetam.chennai/';
+  var FB_PAGE = FB_HOME + 'videos/';
+  var FACEBOOK = {
+    '2026-12-26': ''
+  };
+  Object.keys(FACEBOOK).forEach(function (k) {
+    var m = String(FACEBOOK[k]).match(/(?:^|\/videos\/(?:[^\/]+\/)?|[?&]v=)(\d{8,})/);
+    FACEBOOK[k] = m ? m[1] : '';
+  });
 
   /* Accept whatever YouTube gives you: a bare id, a watch?v= link, a
      youtu.be link or a /live/ link. Everything below works with the id. */
@@ -34,7 +50,6 @@
   Object.keys(STREAMS).forEach(function (k) { STREAMS[k] = videoId(STREAMS[k]); });
 
   var ZOOM = 'https://us02web.zoom.us/j/87692135267?pwd=UmNlTGhVVkhBdHpMM05aWkNSUXRwZz09';
-  var CHANNEL = 'https://www.youtube.com/@svmf5987/live';
 
   /* Mount the day's embed this many minutes before the first item,
      so early arrivals land in YouTube's waiting room, not a card. */
@@ -164,8 +179,8 @@
      otherwise the next day still to come, and the final day once it is over. */
   function streamDayFor(now) {
     var today = istDateKey(now);
-    if (STREAMS[today]) return today;
-    var days = Object.keys(STREAMS).filter(function (k) { return STREAMS[k]; }).sort();
+    if (STREAMS[today] || FACEBOOK[today]) return today;
+    var days = Object.keys(STREAMS).filter(function (k) { return STREAMS[k] || FACEBOOK[k]; }).sort();
     if (!days.length) return null;
     for (var i = 0; i < days.length; i++) {
       if (days[i] > today) return days[i];
@@ -173,15 +188,16 @@
     return days[days.length - 1];
   }
 
-  /* Keeps the "Open today's stream on YouTube" link pointing at the right
+  /* Keeps the "Open the stream" link pointing at the right
      broadcast every day, with no edit to this file on the day. */
   var ytLink = $('#ytLink');
   function syncYouTubeLink(now) {
     if (!ytLink) return;
     var day = streamDayFor(now);
-    var id = day && STREAMS[day];
-    if (!id) return;
-    var href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(id);
+    if (!day || !(STREAMS[day] || FACEBOOK[day])) return;
+    var href = STREAMS[day]
+      ? 'https://www.youtube.com/watch?v=' + encodeURIComponent(STREAMS[day])
+      : FB_PAGE + FACEBOOK[day] + '/';
     if (ytLink.getAttribute('href') !== href) ytLink.setAttribute('href', href);
   }
 
@@ -246,6 +262,24 @@
       return;
     }
 
+    if (FACEBOOK[day]) {
+      var fb = document.createElement('iframe');
+      /* the plugin lays itself out at a fixed width, so give it the frame's */
+      fb.src = 'https://www.facebook.com/plugins/video.php?href=' +
+        encodeURIComponent(FB_PAGE + FACEBOOK[day] + '/') +
+        '&show_text=false&width=' + Math.max(220, Math.round(frame.clientWidth));
+      fb.title = 'Peace and Reconciliation, live stream';
+      fb.allow = 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share; fullscreen';
+      fb.allowFullscreen = true;
+      fb.scrolling = 'no';
+      frame.innerHTML = '';
+      frame.appendChild(fb);
+      player.classList.remove('has-ways');
+      mountedDay = day;
+      track('stream_mount', { festival_day: day, mode: 'embed_facebook', video_id: FACEBOOK[day] });
+      return;
+    }
+
     /* No id for this day. Rather than show a dead player while a session is
        genuinely on stage, hand the viewer the rooms that always exist. */
     var box = $('.player__soon', frame);
@@ -254,7 +288,7 @@
     ways.className = 'player__ways';
     ways.innerHTML =
       '<a class="btn btn--flame" target="_blank" rel="noopener" data-track-label="player_zoom" href="' + ZOOM + '">Open the Zoom room</a>' +
-      '<a class="btn btn--ghost" target="_blank" rel="noopener" data-track-label="player_youtube" href="' + CHANNEL + '">Watch on YouTube</a>';
+      '<a class="btn btn--ghost" target="_blank" rel="noopener" data-track-label="player_facebook" href="' + FB_HOME + '">Watch on Facebook</a>';
     box.appendChild(ways);
     /* lets the CSS drop the fixed 16/9 box so the buttons cannot be clipped */
     player.classList.add('has-ways');
@@ -447,7 +481,7 @@
     var slug = btn.dataset.cal;
     var link = SITE + '?go=calendar.' + slug + '.yt-' + day;
     var desc = (btn.dataset.calKind || kind || '') + '\n\n' +
-      'Watch live on YouTube: ' + link + '\n' +
+      'Watch live: ' + link + '\n' +
       'Or join on Zoom: ' + ZOOM + ' (Meeting ID 876 9213 5267, password Krishna)\n\n' +
       '11th Annual Conference on Peace and Reconciliation: Peace is Born of Justice. ' + VENUE + '. All are welcome.';
     return { slug: slug, title: title, start: start, end: end, day: day, link: link, desc: desc,
