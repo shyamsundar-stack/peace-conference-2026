@@ -55,6 +55,10 @@
      so early arrivals land in YouTube's waiting room, not a card. */
   var EARLY_MIN = 25;
 
+  /* The programme can run past its last printed time. Until this moment the
+     page keeps the live player up instead of saying the conference is over. */
+  var OVERRUN_UNTIL = new Date('2026-12-26T20:00:00+05:30');
+
   var VENUE = 'Sri Vishnu Mohan Foundation, 7/15, New Giri Road, T. Nagar, Chennai 600017';
 
   var $ = function (s, c) { return (c || document).querySelector(s); };
@@ -365,6 +369,23 @@
         set(pSub, 'textContent', live.kind || fmtDate(live.start));
         mountStream(dayKey(live));
       }
+      return;
+    }
+
+    /* ── running past the printed closing time ── */
+    if (now >= LAST && now < OVERRUN_UNTIL) {
+      countEl.classList.add('is-live');
+      grid.hidden = true;
+      set(labelEl, 'textContent', 'Live now');
+      if (player) {
+        player.dataset.state = 'live';
+        set(pBadge, 'textContent', 'Live now');
+        set(pHead, 'textContent', 'Peace and Reconciliation');
+        set(pSub, 'textContent', 'Running past the scheduled close');
+        mountStream(istDateKey(LAST));
+      }
+      set(nextEl, 'innerHTML', 'The conference is running past its scheduled close. <a href="' +
+        (heroLive && !heroLive.hidden ? '#heroLive' : '#watch') + '">Watch the stream</a>');
       return;
     }
 
